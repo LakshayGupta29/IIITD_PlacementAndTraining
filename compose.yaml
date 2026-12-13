@@ -1,0 +1,45 @@
+services:
+  database:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: anthropod
+      POSTGRES_USER: anthropod
+      POSTGRES_PASSWORD: ${PGPASSWORD:?Set PGPASSWORD}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U anthropod -d anthropod"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  frontend:
+    build: ./client
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - backend
+  backend:
+    build: .
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - documents:/documents
+    environment:
+      JDBC_URL: jdbc:postgresql://database:5432/anthropod
+      PGUSER: anthropod
+      PGPASSWORD: ${PGPASSWORD:?Set PGPASSWORD}
+      CLIENT_URL: ${CLIENT_URL:-http://localhost:5173}
+      JWT_SECRET: ${JWT_SECRET:?Generate a signing secret}
+      INITIAL_ADMIN_EMAIL: ${INITIAL_ADMIN_EMAIL:-}
+      INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+volumes:
+  postgres:
+  documents:

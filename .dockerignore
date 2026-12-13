@@ -1,0 +1,10 @@
+*
+!rules
+!rules/**
+!src
+!src/**
+!pom.xml
+!package.json
+!package-lock.json
+!build.mjs
+!Anthropod-Backend.jar

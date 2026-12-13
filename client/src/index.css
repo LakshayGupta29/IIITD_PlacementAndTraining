@@ -1,0 +1,42 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+@import "tailwindcss";
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #172018;
+  background: #f5f7f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+/* ---- In-page dropdown (components/Select.jsx) ---- */
+.sel-box { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 38px; padding: 8px 10px; border: 1px solid var(--line-strong, #d3dad3); border-radius: 8px; background: var(--card, #fff); color: var(--ink, #14201a); font: inherit; cursor: pointer; user-select: none; text-align: left; }
+.sel-box:focus { outline: 2px solid color-mix(in srgb, var(--brand, #047857) 28%, transparent); border-color: var(--brand, #047857); }
+.sel-box.is-open { border-color: var(--brand, #047857); }
+.sel-box.is-disabled { opacity: .55; cursor: not-allowed; }
+.sel-value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sel-value.is-prompt { color: var(--muted, #66726b); }
+.sel-caret { flex: none; color: var(--muted, #66726b); }
+.sel-box.is-open .sel-caret { transform: rotate(180deg); }
+.sel-box .sel-proxy { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+.sel-list { position: fixed; z-index: 1000; overflow-y: auto; padding: 4px; background: var(--card, #fff); color: var(--ink, #14201a); border: 1px solid var(--line-strong, #d3dad3); border-radius: 10px; box-shadow: 0 12px 32px rgba(15, 23, 20, .18); font-family: inherit; font-size: 14px; }
+.sel-opt { padding: 8px 10px; border-radius: 6px; cursor: pointer; line-height: 1.3; }
+.sel-opt[data-active="true"] { background: var(--brand-soft, #e8f4ee); }
+.sel-opt.is-selected { font-weight: 600; color: var(--brand, #047857); }
+.sel-opt.is-disabled { opacity: .45; cursor: not-allowed; }
+.sel-group { padding: 8px 10px 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted, #66726b); }

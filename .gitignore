@@ -1,0 +1,21 @@
+.env
+.env.*
+!.env.example
+storage/
+node_modules/
+target/
+*.log
+*.jar
+.idea/
+*.iml
+
+# Local files
+*.zip
+*.bak
+*.pem
+*.key
+*.p12
+*.jks
+__pycache__/
+uploads/
+anthropod_backup.sql

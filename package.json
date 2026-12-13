@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "buffer": "6.0.3",
+    "csv-parse": "5.6.0",
+    "esbuild": "0.28.2"
+  },
+  "devDependencies": {
+    "bcryptjs": "^3.0.3",
+    "mailparser": "^3.15.4",
+    "pg": "^8.16.3",
+    "smtp-server": "^3.21.11"
+  },
+  "type": "module",
+  "private": true,
+  "name": "anthropod-rules",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test --test-concurrency=1 --test-timeout=60000 test/placement/*.test.js"
+  }
+}
